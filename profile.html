@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профайл – SOA App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="profile-body">
+
+<!-- Navbar -->
+<nav class="navbar">
+  <span class="brand">SOA App</span>
+  <button id="logoutBtn" onclick="logout()">Гарах</button>
+</nav>
+
+<main class="wide">
+  <section class="card">
+    <header>
+      <h2>Миний Профайл</h2>
+      <p>Мэдээллээ харах болон засах</p>
+    </header>
+
+    <!-- Avatar -->
+    <div class="avatar-section">
+      <div class="avatar-wrapper">
+        <img id="avatarImg" src="https://ui-avatars.com/api/?name=User&background=6658e3&color=fff&size=100" alt="avatar">
+        <label for="avatarFile" title="Зураг солих">✏️</label>
+        <input type="file" id="avatarFile" accept="image/*">
+      </div>
+      <small id="avatarStatus" style="color:#888;font-size:12px;"></small>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Profile Form -->
+    <form id="profileForm">
+      <input type="hidden" id="userId">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Нэр</label>
+          <input id="name" type="text" placeholder="Бүтэн нэр">
+        </div>
+        <div class="form-group">
+          <label for="email">И-мэйл</label>
+          <input id="email" type="email" placeholder="example@mail.com">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Утас</label>
+          <input id="phone" type="text" placeholder="+976 xxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="username" readonly style="background:#f0f0f0;">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Тухай</label>
+        <textarea id="bio" placeholder="Өөрийн тухай бичих..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-success">💾 Хадгалах</button>
+        <button type="button" onclick="loadMyProfile()" class="btn-secondary">🔄 Дахин ачаалах</button>
+        <button type="button" onclick="confirmDelete()" class="btn-danger">🗑️ Устгах</button>
+      </div>
+    </form>
+
+    <hr class="divider">
+
+    <!-- Users Table -->
+    <div class="user-table-wrap">
+      <h3>📋 Бүх хэрэглэгчид</h3>
+      <table id="usersTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Нэр</th>
+            <th>И-мэйл</th>
+            <th>Утас</th>
+            <th>Bio</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody">
+          <tr><td colspan="5" style="text-align:center;color:#aaa;">Ачаалж байна...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/profile.js"></script>
+</body>
+</html>

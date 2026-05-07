@@ -1,0 +1,114 @@
+@startuml 1
+skinparam classAttributeIconSize 0
+top to bottom direction
+
+class Frontend {
+  - token: String
+  + register()
+  + login()
+  + getProfile()
+  + updateProfile()
+}
+
+class ApiGateway {
+  + routeRequest()
+  + filterRequest()
+}
+
+class UserController {
+  + createUser()
+  + getUserById()
+  + updateUser()
+  + deleteUser()
+}
+
+class UserService {
+  + createProfile()
+  + getProfile()
+  + updateProfile()
+  + deleteProfile()
+}
+
+class UserProfileRepo {
+  + save()
+  + findById()
+  + deleteById()
+}
+
+class AuthMiddleware {
+  + validateRequest()
+}
+
+class SoapClientService {
+  + validateToken()
+  + loginUser()
+  + registerUser()
+}
+
+class AuthEndpoint {
+  + registerUser()
+  + loginUser()
+  + validateToken()
+}
+
+class AuthService {
+  + register()
+  + login()
+  + validateToken()
+  + generateJwt()
+  + extractRole()
+}
+
+class UserRepo {
+  + save()
+  + findByUsername()
+  + findById()
+}
+
+class User {
+  - id: Long
+  - username: String
+  - password: String
+  - role: Role
+  - active: boolean
+}
+
+class UserProfile {
+  - id: Long
+  - authUserId: Long
+  - name: String
+  - email: String
+  - phone: String
+  - bio: String
+}
+
+class JwtUtil {
+  + generateToken()
+  + validateToken()
+  + extractUsername()
+  + extractRole()
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+Frontend --> ApiGateway
+ApiGateway --> UserController
+UserController --> UserService
+UserService --> UserProfileRepo
+
+UserController --> AuthMiddleware
+AuthMiddleware --> SoapClientService
+
+SoapClientService --> AuthEndpoint
+AuthEndpoint --> AuthService
+AuthService --> UserRepo
+AuthService --> JwtUtil
+
+AuthService --> User
+UserService --> UserProfile
+User --> Role
+
+@enduml

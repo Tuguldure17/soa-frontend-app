@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бүртгүүлэх – SOA App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+  <section class="card">
+    <header>
+      <h2>Бүртгүүлэх</h2>
+      <p>Шинэ бүртгэл үүсгэх</p>
+    </header>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="username" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Нууц үг</label>
+        <input id="password" type="password" placeholder="••••••••" required autocomplete="new-password">
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Нууц үг давтах</label>
+        <input id="confirmPassword" type="password" placeholder="••••••••" required autocomplete="new-password">
+      </div>
+
+      <button type="submit" id="submitBtn">Бүртгүүлэх</button>
+    </form>
+
+    <footer>
+      <p>Бүртгэлтэй юу? <a href="login.html">Нэвтрэх</a></p>
+    </footer>
+  </section>
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/register.js"></script>
+</body>
+</html>
